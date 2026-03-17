@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation Dashboard - AI Answer Evaluator{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h1 class="section-title" id="dashboardTitle">Evaluation Results</h1>
+                <p class="section-subtitle mb-0" id="dashboardSubtitle">Loading...</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn-outline-glass" onclick="goToUploadReview()" style="padding: 0.6rem 1.2rem;">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Back to Upload
+                </button>
+                <a href="/upload" class="btn-outline-glass" style="padding: 0.6rem 1.2rem;">
+                    <i class="bi bi-plus-circle me-1"></i> New Evaluation
+                </a>
+                <button class="btn-primary-gradient" onclick="exportPDF()" style="padding: 0.6rem 1.2rem;">
+                    <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Score Summary Cards -->
+        <div class="score-summary-grid" id="scoreSummary">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h3 class="chart-title"><i class="bi bi-bar-chart me-2"></i>Marks Per Question</h3>
+                    <canvas id="marksChart" height="280"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h3 class="chart-title"><i class="bi bi-pie-chart me-2"></i>Score Distribution</h3>
+                    <canvas id="distributionChart" height="280"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h3 class="chart-title"><i class="bi bi-radar me-2"></i>Writing Analysis</h3>
+                    <canvas id="radarChart" height="280"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h3 class="chart-title"><i class="bi bi-graph-up me-2"></i>Component Scores</h3>
+                    <canvas id="componentChart" height="280"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question-wise Results -->
+        <h2 class="section-title mb-3">Question-wise Analysis</h2>
+        <div id="questionResults">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Loading State -->
+<div class="loading-overlay" id="loadingDashboard" style="display: flex;">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading evaluation results...</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Get evaluation ID from URL
+    const EVALUATION_ID = {{ evaluation_id }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

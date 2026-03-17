@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Upload & Evaluate - AI Answer Evaluator{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <div class="container upload-container">
+        <div class="text-center mb-4">
+            <h1 class="section-title">Evaluate Answers</h1>
+            <p class="section-subtitle">Upload or paste answers to get instant AI-powered evaluation</p>
+        </div>
+
+        <!-- Mode Selection Tabs -->
+        <div class="mode-tabs" id="modeTabs">
+            <button class="mode-tab active" data-mode="manual" onclick="switchMode('manual')">
+                <i class="bi bi-pencil-square me-1"></i> Manual Input
+            </button>
+            <button class="mode-tab" data-mode="file" onclick="switchMode('file')">
+                <i class="bi bi-file-earmark-arrow-up me-1"></i> File Upload
+            </button>
+        </div>
+
+        <!-- Manual Input Mode -->
+        <div id="manualMode" class="glass-card">
+            <form id="manualForm">
+                <!-- Student Info -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label-custom">Student Name</label>
+                            <input type="text" class="form-control-custom" id="studentName"
+                                placeholder="Enter student name" value="Student">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label-custom">Subject</label>
+                            <input type="text" class="form-control-custom" id="subject"
+                                placeholder="e.g., Biology, Computer Science">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="questionsContainer">
+                    <!-- Question 1 (default) -->
+                    <div class="question-block" data-question="1">
+                        <div class="question-header">
+                            <span class="question-number">Question 1</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label-custom">Question Text</label>
+                            <input type="text" class="form-control-custom question-text"
+                                placeholder="e.g., Explain the process of photosynthesis">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom">Model Answer (Expected)</label>
+                                    <textarea class="form-control-custom model-answer"
+                                        placeholder="Enter the correct/expected answer..."></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom">Student Answer</label>
+                                    <textarea class="form-control-custom student-answer"
+                                        placeholder="Enter the student's answer..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="form-label-custom">
+                                        Keywords <span class="optional">(comma separated, optional)</span>
+                                    </label>
+                                    <input type="text" class="form-control-custom keywords"
+                                        placeholder="e.g., sunlight, chlorophyll, glucose, oxygen">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label-custom">Max Marks</label>
+                                    <input type="number" class="form-control-custom max-marks" value="10" min="1"
+                                        max="100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Question Button -->
+                <div class="d-flex gap-2 mb-4">
+                    <button type="button" class="btn-outline-glass" onclick="addQuestion()"
+                        style="padding: 0.6rem 1.2rem;">
+                        <i class="bi bi-plus-circle me-1"></i> Add Another Question
+                    </button>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" class="btn-primary-gradient w-100" onclick="submitManualEvaluation()"
+                    style="padding: 1rem;" id="submitBtn">
+                    <i class="bi bi-cpu me-2"></i>Run AI Evaluation
+                </button>
+            </form>
+        </div>
+
+        <!-- File Upload Mode -->
+        <div id="fileMode" class="glass-card" style="display: none;">
+            <form id="fileForm" enctype="multipart/form-data">
+                <!-- Student Info -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label-custom">Student Name</label>
+                            <input type="text" class="form-control-custom" id="fileStudentName"
+                                placeholder="Enter student name" value="Student">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label-custom">Subject</label>
+                            <input type="text" class="form-control-custom" id="fileSubject"
+                                placeholder="e.g., Biology, Computer Science">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label-custom">Question Text</label>
+                    <input type="text" class="form-control-custom" id="fileQuestionText"
+                        placeholder="Enter the question (or questions will be auto-detected from files)">
+                </div>
+
+                <!-- Question Paper Upload -->
+                <div class="form-group">
+                    <label class="form-label-custom">
+                        Question Paper File <span class="optional">(optional — upload to auto-detect structure)</span>
+                    </label>
+                    <div class="paper-upload-row">
+                        <div class="drop-zone paper-drop-zone" id="paperDropZone">
+                            <input type="file" id="paperFile" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"
+                                onchange="handleFileSelect(this, 'paper')">
+                            <div class="drop-zone-icon"><i class="bi bi-file-earmark-text"></i></div>
+                            <p class="drop-zone-text">
+                                <strong>Upload Question Paper</strong><br>
+                                <small>PDF, DOCX, TXT, JPG, PNG (Max 100MB)</small>
+                            </p>
+                        </div>
+                        <div class="paper-buttons-col">
+                            <button type="button" class="btn-analyze-paper" id="analyzePaperBtn"
+                                onclick="analyzePaper()" disabled>
+                                <i class="bi bi-diagram-3 me-1"></i> View Structure
+                            </button>
+                            <button type="button" class="btn-question-structure" id="questionStructureBtn"
+                                onclick="showQuestionStructureSummary()" disabled>
+                                <i class="bi bi-list-nested me-1"></i> Question Structure
+                            </button>
+                        </div>
+                    </div>
+                    <div id="paperFileSelected" class="file-selected" style="display: none;">
+                        <i class="bi bi-file-earmark-check"></i>
+                        <span id="paperFileName"></span>
+                    </div>
+                </div>
+
+                <!-- Model Answer Upload -->
+                <div class="form-group">
+                    <label class="form-label-custom">Model Answer File</label>
+                    <div class="answer-upload-row">
+                    <div class="drop-zone" id="modelDropZone">
+                        <input type="file" id="modelFile" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"
+                            onchange="handleFileSelect(this, 'model')">
+                        <div class="drop-zone-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                        <p class="drop-zone-text">
+                            <strong>Click to upload</strong> or drag and drop<br>
+                            <small>PDF, DOCX, TXT, JPG, PNG (Max 100MB)</small>
+                        </p>
+                    </div>
+                    <div class="answer-buttons-col">
+                        <button type="button" class="btn-analyze-answer" id="analyzeModelBtn"
+                            onclick="analyzeModelAnswer()" disabled>
+                            <i class="bi bi-eye me-1"></i> See Extracted Text
+                        </button>
+                    </div>
+                    </div>
+                    <div id="modelFileSelected" class="file-selected" style="display: none;">
+                        <i class="bi bi-file-earmark-check"></i>
+                        <span id="modelFileName"></span>
+                    </div>
+                </div>
+
+                <!-- Student Answer Upload -->
+                <div class="form-group">
+                    <label class="form-label-custom">Student Answer File</label>
+                    <div class="answer-upload-row">
+                    <div class="drop-zone" id="studentDropZone">
+                        <input type="file" id="studentFile" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"
+                            onchange="handleFileSelect(this, 'student')">
+                        <div class="drop-zone-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                        <p class="drop-zone-text">
+                            <strong>Click to upload</strong> or drag and drop<br>
+                            <small>PDF, DOCX, TXT, JPG, PNG (Max 100MB)</small>
+                        </p>
+                    </div>
+                    <div class="answer-buttons-col">
+                        <button type="button" class="btn-analyze-answer" id="analyzeAnswerBtn"
+                            onclick="analyzeAnswer()" disabled>
+                            <i class="bi bi-eye me-1"></i> See Extracted Text
+                        </button>
+                        <button type="button" class="btn-student-attempts" id="studentAttemptsBtn"
+                            onclick="showStudentAttempts()" disabled>
+                            <i class="bi bi-check2-square me-1"></i> Student Attempts
+                        </button>
+                    </div>
+                    </div>
+                    <div id="studentFileSelected" class="file-selected" style="display: none;">
+                        <i class="bi bi-file-earmark-check"></i>
+                        <span id="studentFileName"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="form-label-custom">
+                                Keywords <span class="optional">(comma separated, optional)</span>
+                            </label>
+                            <input type="text" class="form-control-custom" id="fileKeywords"
+                                placeholder="e.g., sunlight, chlorophyll, glucose, oxygen">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label-custom">Total Marks
+                                <span class="optional" id="marksAutoHint" style="display:none;">(auto from structure)</span>
+                            </label>
+                            <input type="number" class="form-control-custom" id="fileTotalMarks" value="60" min="1"
+                                max="500" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" class="btn-primary-gradient w-100" onclick="submitFileEvaluation()"
+                    style="padding: 1rem;" id="fileSubmitBtn">
+                    <i class="bi bi-cpu me-2"></i>Upload & Evaluate
+                </button>
+
+                <div id="dashboardReturnPanel" class="glass-card mt-3" style="display: none; padding: 1rem;">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-primary);">Review Previous Upload</div>
+                            <div id="dashboardReturnStatus" style="font-size: 0.9rem; color: var(--text-secondary);"></div>
+                            <div id="previousFilesText" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;"></div>
+                        </div>
+                        <button type="button" class="btn-outline-glass" id="backToDashboardBtn"
+                            onclick="goBackToDashboard()" style="padding: 0.55rem 1.1rem;">
+                            <i class="bi bi-speedometer2 me-1"></i> Evaluation Dashboard
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Demo Section -->
+        <div class="text-center mt-4">
+            <button class="btn-outline-glass" onclick="loadDemoData()" style="padding: 0.6rem 1.2rem;">
+                <i class="bi bi-magic me-1"></i> Load Demo Data
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Question Paper Structure Modal -->
+<div class="structure-modal-overlay" id="structureModal" style="display: none;" onclick="closeStructureModal(event)">
+    <div class="structure-modal" onclick="event.stopPropagation()">
+        <div class="structure-modal-header">
+            <h3><i class="bi bi-diagram-3 me-2"></i>Question Paper Structure</h3>
+            <button class="btn-close-modal" onclick="closeStructureModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="structure-modal-body" id="structureContent">
+            <!-- Populated by JS -->
+        </div>
+        <div class="structure-modal-footer">
+            <span class="structure-info-text" id="structureInfoText"></span>
+            <button class="btn-outline-glass" onclick="closeStructureModal()" style="padding: 0.5rem 1.2rem;">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Question Structure Summary Modal (Hierarchical) -->
+<div class="structure-modal-overlay" id="questionStructureModal" style="display: none;" onclick="closeQuestionStructureModal(event)">
+    <div class="structure-modal" onclick="event.stopPropagation()">
+        <div class="structure-modal-header">
+            <h3><i class="bi bi-list-nested me-2"></i>Question Structure &amp; Rules</h3>
+            <button class="btn-close-modal" onclick="closeQuestionStructureModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="structure-modal-body" id="questionStructureContent">
+            <!-- Populated by JS -->
+        </div>
+        <div class="structure-modal-footer">
+            <span class="structure-info-text" id="questionStructureInfoText"></span>
+            <button class="btn-outline-glass" onclick="closeQuestionStructureModal()" style="padding: 0.5rem 1.2rem;">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Student Attempts Modal -->
+<div class="structure-modal-overlay" id="studentAttemptsModal" style="display: none;" onclick="closeStudentAttemptsModal(event)">
+    <div class="structure-modal" onclick="event.stopPropagation()">
+        <div class="structure-modal-header">
+            <h3><i class="bi bi-check2-square me-2"></i>Student Attempted Questions</h3>
+            <button class="btn-close-modal" onclick="closeStudentAttemptsModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="structure-modal-body" id="studentAttemptsContent">
+            <!-- Populated by JS -->
+        </div>
+        <div class="structure-modal-footer">
+            <span class="structure-info-text" id="studentAttemptsInfoText"></span>
+            <button class="btn-outline-glass" onclick="closeStudentAttemptsModal()" style="padding: 0.5rem 1.2rem;">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Student Answer Extracted Text Modal -->
+<div class="structure-modal-overlay" id="answerTextModal" style="display: none;" onclick="closeAnswerTextModal(event)">
+    <div class="structure-modal" onclick="event.stopPropagation()">
+        <div class="structure-modal-header">
+            <h3><i class="bi bi-file-text me-2"></i>Student Answer — Extracted Structure</h3>
+            <button class="btn-close-modal" onclick="closeAnswerTextModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="structure-modal-body" id="answerTextContent">
+            <!-- Populated by JS -->
+        </div>
+        <div class="structure-modal-footer">
+            <span class="structure-info-text" id="answerTextInfoText"></span>
+            <button class="btn-outline-glass" onclick="closeAnswerTextModal()" style="padding: 0.5rem 1.2rem;">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Model Answer Extracted Text Modal -->
+<div class="structure-modal-overlay" id="modelTextModal" style="display: none;" onclick="closeModelTextModal(event)">
+    <div class="structure-modal" onclick="event.stopPropagation()">
+        <div class="structure-modal-header">
+            <h3><i class="bi bi-file-text me-2"></i>Model Answer — Extracted Structure</h3>
+            <button class="btn-close-modal" onclick="closeModelTextModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="structure-modal-body" id="modelTextContent">
+            <!-- Populated by JS -->
+        </div>
+        <div class="structure-modal-footer">
+            <span class="structure-info-text" id="modelTextInfoText"></span>
+            <button class="btn-outline-glass" onclick="closeModelTextModal()" style="padding: 0.5rem 1.2rem;">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="spinner"></div>
+    <p class="loading-text">Running AI Evaluation Pipeline...</p>
+    <p class="loading-text" style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.7;">
+        Analyzing semantic similarity, keywords, grammar, writing quality...
+    </p>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

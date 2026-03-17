@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}AI Answer Evaluator - Smart Answer Evaluation System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="bi bi-cpu"></i>
+            <span>Powered by NLP & Machine Learning</span>
+        </div>
+
+        <h1 class="hero-title">
+            Evaluate Answers<br>
+            <span class="gradient-text">Intelligently with AI</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Automatically evaluate student answer sheets using Natural Language Processing
+            algorithms. Generate marks, analytics, and detailed feedback — all without external APIs.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/upload" class="btn-primary-gradient">
+                <i class="bi bi-rocket-takeoff me-2"></i>Start Evaluating
+            </a>
+            <a href="/history" class="btn-outline-glass">
+                <i class="bi bi-clock-history me-2"></i>View History
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="container" style="padding-bottom: 3rem;">
+    <div class="text-center mb-4">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Six powerful NLP modules analyze every aspect of student answers</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-vector"></i>
+            </div>
+            <h3>Semantic Similarity</h3>
+            <p>TF-IDF vectorization with cosine similarity compares student answers against model answers for content
+                accuracy.</p>
+        </div>
+
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-key"></i>
+            </div>
+            <h3>Keyword Matching</h3>
+            <p>Detects important keywords and technical terms, supporting exact, lemmatized, and partial matching.</p>
+        </div>
+
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-spellcheck"></i>
+            </div>
+            <h3>Grammar Analysis</h3>
+            <p>Comprehensive grammar checking using LanguageTool to detect errors and deduct marks appropriately.</p>
+        </div>
+
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+            <h3>Writing Quality</h3>
+            <p>Evaluates readability with Flesch scores, vocabulary diversity, and sentence structure analysis.</p>
+        </div>
+
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-bullseye"></i>
+            </div>
+            <h3>Relevance Detection</h3>
+            <p>Identifies off-topic or irrelevant answers by comparing question context with response content.</p>
+        </div>
+
+        <div class="glass-card feature-card stagger-item">
+            <div class="feature-icon">
+                <i class="bi bi-shield-exclamation"></i>
+            </div>
+            <h3>Plagiarism Detection</h3>
+            <p>Multi-method similarity detection using n-grams, SequenceMatcher, and Jaccard similarity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="container" style="padding-bottom: 4rem;">
+    <div class="stats-row">
+        <div class="glass-card stat-card stagger-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">NLP Modules</div>
+        </div>
+        <div class="glass-card stat-card stagger-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Offline Processing</div>
+        </div>
+        <div class="glass-card stat-card stagger-item">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">File Formats</div>
+        </div>
+        <div class="glass-card stat-card stagger-item">
+            <div class="stat-number">PDF</div>
+            <div class="stat-label">Report Export</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container text-center" style="padding-bottom: 5rem;">
+    <div class="glass-card" style="max-width: 700px; margin: 0 auto; padding: 3rem;">
+        <h2 style="font-weight: 800; margin-bottom: 1rem;">Ready to Save Time?</h2>
+        <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+            Upload model answers and student responses to get instant AI-powered evaluation with detailed analytics.
+        </p>
+        <a href="/upload" class="btn-primary-gradient">
+            <i class="bi bi-cloud-upload me-2"></i>Upload Answers Now
+        </a>
+    </div>
+</section>
+{% endblock %}
