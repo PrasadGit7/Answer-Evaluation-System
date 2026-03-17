@@ -2,7 +2,17 @@
 # Build script for Render deployment
 set -o errexit
 
-pip install --upgrade pip
+# Install system dependencies
+apt-get update && apt-get install -y --no-install-recommends \
+  tesseract-ocr \
+  poppler-utils \
+  libgl1-mesa-glx \
+  libglib2.0-0 \
+  default-jre-headless \
+  && rm -rf /var/lib/apt/lists/*
+
+# Upgrade pip and build tools
+pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 
 # Download NLTK data
