@@ -7,7 +7,7 @@ Flask-CORS==5.0.1
 
 # NLP Libraries
 nltk==3.9.1
-spacy==3.8.4
+spacy==3.8.11
 scikit-learn==1.6.1
 textstat==0.7.5
 sentence-transformers>=3.0.0
