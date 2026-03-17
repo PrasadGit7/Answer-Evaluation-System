@@ -34,9 +34,6 @@ SQLAlchemy>=2.0.0
 # PDF Export
 fpdf2>=2.8.0
 
-# Production Server
-gunicorn>=22.0.0
-
 # Utilities
 python-dateutil>=2.9.0
 Werkzeug>=3.0.0
