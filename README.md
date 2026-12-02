@@ -1,4 +1,4 @@
-# AI-Driven Answer Evaluation System
+# Answer Evaluation System
 
 An offline answer-evaluation web application that helps teachers review typed or scanned student answer sheets. It combines natural language processing, OCR, keyword analysis, grammar checks, relevance analysis, and originality checks to produce scores and detailed feedback.
 
