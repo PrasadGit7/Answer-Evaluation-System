@@ -6,28 +6,57 @@
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="container">
-        <div class="hero-badge">
-            <i class="bi bi-cpu"></i>
-            <span>Powered by NLP & Machine Learning</span>
-        </div>
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="hero-badge">
+                    <i class="bi bi-cpu"></i>
+                    <span>Powered by NLP &amp; Machine Learning</span>
+                </div>
 
-        <h1 class="hero-title">
-            Evaluate Answers<br>
-            <span class="gradient-text">Intelligently with AI</span>
-        </h1>
+                <h1 class="hero-title">
+                    Evaluate Answers<br>
+                    <span class="gradient-text">Intelligently with AI</span>
+                </h1>
 
-        <p class="hero-subtitle">
-            Automatically evaluate student answer sheets using Natural Language Processing
-            algorithms. Generate marks, analytics, and detailed feedback — all without external APIs.
-        </p>
+                <p class="hero-subtitle">
+                    Transform handwritten or digital answer sheets into clear scores, actionable
+                    feedback, and complete performance analytics.
+                </p>
 
-        <div class="hero-buttons">
-            <a href="/upload" class="btn-primary-gradient">
-                <i class="bi bi-rocket-takeoff me-2"></i>Start Evaluating
-            </a>
-            <a href="/history" class="btn-outline-glass">
-                <i class="bi bi-clock-history me-2"></i>View History
-            </a>
+                <div class="hero-buttons">
+                    <a href="/upload" class="btn-primary-gradient">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Start Evaluating
+                    </a>
+                    <a href="/history" class="btn-outline-glass">
+                        <i class="bi bi-clock-history me-2"></i>View History
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-preview" aria-label="Evaluation workflow preview">
+                <div class="preview-toolbar">
+                    <span class="preview-dot"></span>
+                    <span class="preview-dot"></span>
+                    <span class="preview-dot"></span>
+                    <span class="preview-status"><i class="bi bi-check-circle-fill"></i> Evaluation complete</span>
+                </div>
+                <div class="preview-score">
+                    <div>
+                        <span class="preview-label">Overall score</span>
+                        <strong>84%</strong>
+                    </div>
+                    <div class="preview-score-ring"><span>42/50</span></div>
+                </div>
+                <div class="preview-metrics">
+                    <div><i class="bi bi-bezier2"></i><span>Similarity</span><strong>88%</strong></div>
+                    <div><i class="bi bi-key"></i><span>Keywords</span><strong>91%</strong></div>
+                    <div><i class="bi bi-spellcheck"></i><span>Grammar</span><strong>79%</strong></div>
+                </div>
+                <div class="preview-feedback">
+                    <i class="bi bi-stars"></i>
+                    <div><strong>AI feedback</strong><span>Strong content coverage with clear improvement areas.</span></div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -42,7 +71,7 @@
     <div class="features-grid">
         <div class="glass-card feature-card stagger-item">
             <div class="feature-icon">
-                <i class="bi bi-vector"></i>
+                <i class="bi bi-bezier2"></i>
             </div>
             <h3>Semantic Similarity</h3>
             <p>TF-IDF vectorization with cosine similarity compares student answers against model answers for content

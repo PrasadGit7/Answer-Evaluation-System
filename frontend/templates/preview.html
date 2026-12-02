@@ -6,8 +6,8 @@
     <title>Neon Todo App - Premium Preview</title>
     <!-- Use a premium font -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Include Phosphor Icons for modern sleek icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Bundled Bootstrap Icons -->
+    <link href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
     
     <style>
         :root {
@@ -673,9 +673,9 @@
     <div class="status-bar">
         <span id="clock">12:00</span>
         <div style="display: flex; gap: 6px; align-items: center;">
-            <i class="ph-fill ph-cell-signal-full"></i>
-            <i class="ph-fill ph-wifi-high"></i>
-            <i class="ph-fill ph-battery-full"></i>
+            <i class="bi bi-reception-4"></i>
+            <i class="bi bi-wifi"></i>
+            <i class="bi bi-battery-full"></i>
         </div>
     </div>
 
@@ -685,7 +685,7 @@
             <h1>Neon Todo</h1>
         </div>
         <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtn">
-            <i class="ph ph-sun"></i>
+            <i class="bi bi-sun"></i>
         </button>
     </div>
 
@@ -701,17 +701,17 @@
             <div class="task-card" id="task1">
                 <div class="checkbox-wrapper">
                     <div class="checkbox" onclick="completeTask('task1')">
-                        <i class="ph-bold ph-check"></i>
+                        <i class="bi bi-check"></i>
                     </div>
                 </div>
                 <div class="task-info">
                     <div class="task-title">Design new landing page</div>
                     <div class="task-meta">
                         <span class="priority-tag priority-high">
-                            <i class="ph-fill ph-fire"></i> High
+                            <i class="bi bi-fire"></i> High
                         </span>
                         <div class="task-meta-item">
-                            <i class="ph ph-clock"></i> 10:00 AM
+                            <i class="bi bi-clock"></i> 10:00 AM
                         </div>
                     </div>
                 </div>
@@ -721,17 +721,17 @@
             <div class="task-card" id="task2">
                 <div class="checkbox-wrapper">
                     <div class="checkbox" onclick="completeTask('task2')">
-                        <i class="ph-bold ph-check"></i>
+                        <i class="bi bi-check"></i>
                     </div>
                 </div>
                 <div class="task-info">
                     <div class="task-title">Review pull requests</div>
                     <div class="task-meta">
                         <span class="priority-tag priority-med">
-                            <i class="ph-fill ph-lightning"></i> Med
+                            <i class="bi bi-lightning-fill"></i> Med
                         </span>
                         <div class="task-meta-item">
-                            <i class="ph ph-clock"></i> 2:30 PM
+                            <i class="bi bi-clock"></i> 2:30 PM
                         </div>
                     </div>
                 </div>
@@ -749,17 +749,17 @@
             <div class="task-card" id="task3">
                 <div class="checkbox-wrapper">
                     <div class="checkbox" onclick="completeTask('task3')">
-                        <i class="ph-bold ph-check"></i>
+                        <i class="bi bi-check"></i>
                     </div>
                 </div>
                 <div class="task-info">
                     <div class="task-title">Weekly Team Sync</div>
                     <div class="task-meta">
                         <span class="priority-tag priority-low">
-                            <i class="ph-fill ph-coffee"></i> Low
+                            <i class="bi bi-cup-hot"></i> Low
                         </span>
                         <div class="task-meta-item">
-                            <i class="ph ph-calendar"></i> Tomorrow
+                            <i class="bi bi-calendar"></i> Tomorrow
                         </div>
                     </div>
                 </div>
@@ -769,14 +769,14 @@
 
     <div class="fab-container">
         <button class="fab" onclick="openDialog()">
-            <i class="ph ph-plus"></i>
+            <i class="bi bi-plus-lg"></i>
         </button>
     </div>
 
     <!-- Celebration Elements -->
     <div class="success-overlay" id="successOverlay">
         <div class="success-text">
-            <i class="ph-fill ph-check-circle"></i> Task Completed!
+            <i class="bi bi-check-circle-fill"></i> Task Completed!
         </div>
     </div>
     <div class="celebration-canvas" id="celebrationCanvas"></div>
@@ -793,10 +793,10 @@
             
             <div style="display: flex; gap: 10px; margin-bottom: 24px;">
                 <button class="custom-input" style="flex:1; display:flex; justify-content:center; align-items:center; gap:8px;">
-                    <i class="ph ph-calendar-blank"></i> Today
+                    <i class="bi bi-calendar"></i> Today
                 </button>
                 <button class="custom-input" style="flex:1; display:flex; justify-content:center; align-items:center; gap:8px;">
-                    <i class="ph ph-bell-ringing"></i> Set Alarm
+                    <i class="bi bi-bell"></i> Set Alarm
                 </button>
             </div>
 
@@ -814,21 +814,21 @@
         <!-- Expanded Popup -->
         <div class="floating-popup" id="floatingPopup">
             <div class="popup-header">
-                <h3><i class="ph-fill ph-list-dashes"></i> Quick Tasks</h3>
+                <h3><i class="bi bi-list-check"></i> Quick Tasks</h3>
                 <button class="btn-minimize" id="btnMinimize">
-                    <i class="ph-bold ph-arrows-in-simple"></i>
+                    <i class="bi bi-arrows-collapse"></i>
                 </button>
             </div>
             
             <div class="popup-task-list">
                 <div class="popup-task-item">
-                    <i class="ph-fill ph-circle"></i> Design new landing page
+                    <i class="bi bi-circle"></i> Design new landing page
                 </div>
                 <div class="popup-task-item">
-                    <i class="ph-fill ph-circle"></i> Review pull requests
+                    <i class="bi bi-circle"></i> Review pull requests
                 </div>
                 <div class="popup-task-item" style="opacity: 0.6;">
-                    <i class="ph-fill ph-check-circle" style="color: gray;"></i> Drink Water (Done)
+                    <i class="bi bi-check-circle-fill" style="color: gray;"></i> Drink Water (Done)
                 </div>
             </div>
         </div>
@@ -850,10 +850,10 @@
     function toggleTheme() {
         if (body.getAttribute('data-theme') === 'dark') {
             body.setAttribute('data-theme', 'light');
-            themeBtn.innerHTML = '<i class="ph ph-moon"></i>';
+            themeBtn.innerHTML = '<i class="bi bi-moon"></i>';
         } else {
             body.setAttribute('data-theme', 'dark');
-            themeBtn.innerHTML = '<i class="ph ph-sun"></i>';
+            themeBtn.innerHTML = '<i class="bi bi-sun"></i>';
         }
     }
 
